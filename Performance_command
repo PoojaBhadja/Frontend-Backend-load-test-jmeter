@@ -1,0 +1,80 @@
+
+
+npx playwright codegen https://ecostruxure-power-build-contractors-ppr.dev.se.app/ecorealct/projects -- to get flow of user with code
+
+lighthouse https://ecostruxure-power-build-contractors-ppr.dev.se.app/ecorealct/projects --output=json --output-path=./reports/lighthouse/dashboard.json
+lighthouse https://your-app-url.com/projects --output=json --output-path=./reports/lighthouse/projects.json
+
+
+npx playwright test --workers=2  -- run test
+
+
+docker run -it --rm -v "%cd%:/work" -w /work mcr.microsoft.com/playwright:v1.56.1 npx playwright test detailed-performance.spec.ts --reporter=html
+docker run -it --rm -v "%cd%:/work" -w /work mcr.microsoft.com/playwright:v1.56.1 npx playwright test deep-performance-audit.spec.ts --reporter=html
+docker run -it --rm -v "%cd%:/work" -w /work mcr.microsoft.com/playwright:v1.56.1 npx playwright test scenario-performance.spec.ts --reporter=html
+
+
+
+k6 run scripts/full-multiuser-test.js --out json=results/summary.json
+
+
+Once installed, re-run your performance test: npx playwright test tests/performance/main-multiuser-perf.test.ts
+If you want to see browser UI while it runs: npx playwright test tests/performance/main-multiuser-perf.test.ts --headed
+If you want parallel multi-user simulation: npx playwright test tests/performance/main-multiuser-perf.test.ts --workers=2
+npx playwright test
+
+---------------frontend load testing------------------------------
+
+cd C:\Users\SESA838760\Source\repos\Performance-Matrix\frontend-performance-lab\playwrite-frontend
+npx ts-node tests/performance/main-multiuser-perf.test.ts
+
+
+
+
+----run tocken of users --------
+cd C:\Users\SESA838760\Source\repos\Performance-Matrix\frontend-performance-lab\playwrite-frontend\tests\performance
+node utils/fetch-sessions.js
+
+
+
+username,token
+method,url,body
+
+cd C:\Users\SESA838760\Source\repos\Performance-Matrix\frontend-performance-lab\playwrite-frontend\tests\performance\utils
+node curl_to_jmeter_csv.js 
+
+
+✅ 3. Generate HTML Dashboard
+
+jmeter -n -t testplan.jmx -l results.jtl -e -o /path/to/report
+
+-----------------------initial load test 13-nov-2025--------------------------------------------------
+6:30 started for taking token for 40 user - sequence login process 
+6:44 stop-- getting token
+
+started load testing at 6:46pm 
+stoped load testing at 7:00pm
+---------------------------------second round-----------------
+8:00 started for taking token for 40 user - sequence login process 
+8:16 stop getting token
+
+started load testing at 8:17pm 
+stoped load testing at 0:00pm
+
+-------------------matrix------------------------------
+capture from load testing
+api does not have proper eoor message
+mostly missing transltion failed - due to 504 Gateway Time-ou
+
+	(When your request goes through multiple servers (for example, a load balancer → API gateway → backend app → database),
+the 504 error happens when one of the downstream systems takes too long to respond.)
+
+---------------------------------
+i ran load testing  for testing purpose to check all my configuration is correct or not.. and i works so, i keep it for some mininutes and then some are failing cause of token expire and  then i hard stop my testing..bcz otherwise failure result will increase..
+
+and my sytem just now restart automatically and result of jmeter is not saved automatically or not saved even i saved than manually. all result gone from jmeter..
+and thinking to do load test again..with only few minitus as per token allowed..
+
+after that i tried but server is up so, not ale to login atleast with one user.
+
+anybody have dynatrace
